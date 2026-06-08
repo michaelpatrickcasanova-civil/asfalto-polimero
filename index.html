@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asfalto Modificado por Polímero para Vias Urbanas</title>
+  <meta name="description" content="Site acadêmico interativo sobre asfalto modificado por polímero, com conteúdo do trabalho, conceitos de apoio, comparativo de artigos, gráficos e perguntas respondidas." />
+  <style>
+    :root{
+      --bg:#06111f;
+      --bg2:#0b1f35;
+      --bg3:#0f2d4b;
+      --card:#10243c;
+      --text:#f8fafc;
+      --muted:#b7c7da;
+      --paper:#f6f8fb;
+      --ink:#0f172a;
+      --soft:#e8eef6;
+      --line:#d5e0ed;
+      --accent:#38bdf8;
+      --accent2:#22c55e;
+      --accent3:#f59e0b;
+      --danger:#ef4444;
+      --radius:22px;
+      --shadow:0 18px 45px rgba(15,23,42,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg),#07182b 39%,var(--paper) 39%,var(--paper));
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(6,17,31,.86);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .nav-inner{
+      max-width:1220px;margin:auto;padding:12px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}
+    .brand-mark{
+      width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));color:#03111f;font-weight:950;
+      box-shadow:0 14px 32px rgba(56,189,248,.22);
+    }
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap}
+    .nav-links a{text-decoration:none;color:#dbeafe;font-size:13px;font-weight:700;opacity:.92}
+    .nav-links a:hover{color:white}
+    .wrap{max-width:1220px;margin:auto;padding:0 20px}
+    .hero{
+      position:relative;overflow:hidden;padding:76px 0 54px;
+      background:
+        radial-gradient(circle at 12% 0%,rgba(56,189,248,.26),transparent 30%),
+        radial-gradient(circle at 88% 6%,rgba(34,197,94,.18),transparent 28%);
+    }
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);border-radius:999px;padding:8px 13px;font-size:14px;color:#d9f6ff;
+    }
+    h1{
+      margin:22px 0 18px;max-width:1030px;font-size:clamp(34px,6vw,74px);
+      line-height:.98;letter-spacing:-2.4px;
+    }
+    .lead{font-size:clamp(17px,2vw,22px);color:#d6e7f8;max-width:930px;margin:0 0 28px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      border:none;border-radius:15px;padding:12px 16px;text-decoration:none;font-weight:900;cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#03111f}
+    .btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#e6f3ff}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-top:34px}
+    .glass{
+      background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));
+      border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);box-shadow:0 20px 55px rgba(0,0,0,.28);padding:24px;
+    }
+    .glass h2,.glass h3{margin-top:0}
+    .glass p{color:#c9daee;margin-bottom:0}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+    .stat{padding:15px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+    .stat b{font-size:28px;display:block;color:white}.stat span{font-size:12px;color:var(--muted)}
+    .section{padding:62px 0;color:var(--ink)}
+    .section h2{font-size:clamp(28px,4vw,44px);line-height:1.06;letter-spacing:-1.1px;margin:0 0 14px;color:#07111f}
+    .sub{font-size:18px;color:#475569;max-width:930px;margin:0 0 28px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{
+      background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 10px;color:#0f172a}.card p{margin:0;color:#475569}
+    .pill{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:950;margin-bottom:12px;background:#e0f2fe;color:#075985}
+    .pill.green{background:#dcfce7;color:#166534}.pill.amber{background:#fef3c7;color:#92400e}.pill.red{background:#fee2e2;color:#991b1b}.pill.dark{background:#e2e8f0;color:#0f172a}
+    .dark-section{background:linear-gradient(180deg,#07182b,#0b1f35);padding:68px 0;color:white}
+    .dark-section h2{color:white}.dark-section .sub{color:#b9cbe1}
+    .article-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .article-card{
+      background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;padding:18px;min-height:265px;
+    }
+    .article-card h3{margin:0 0 7px;font-size:17px}.article-card p{font-size:14px;color:#c1d2e6;margin:0 0 10px}
+    .mini{font-size:12px;color:#8fb0d1;margin-bottom:8px;font-weight:800}
+    .tabs,.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+    .tab-btn,.filter-btn{
+      border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;
+    }
+    .tab-btn.active,.filter-btn.active{background:#0f172a;color:white;border-color:#0f172a}
+    .tab-panel{display:none}.tab-panel.active{display:block}
+    .table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    table{border-collapse:collapse;width:100%;min-width:1000px}
+    th,td{border-bottom:1px solid #e2e8f0;padding:12px 12px;text-align:left;vertical-align:top}
+    th{background:#0f172a;color:white;font-size:13px}
+    td{font-size:14px;color:#334155} tr:hover td{background:#f8fafc}
+    .concept-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .concept{
+      background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 25px rgba(15,23,42,.07);
+    }
+    .concept h3{margin:0 0 8px;color:#0f172a}.concept p{color:#475569;margin:0}
+    .formula{
+      background:#0f172a;color:#e6f3ff;border-radius:15px;padding:12px 14px;margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:13px;
+    }
+    .chart-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+    .bar-row{display:grid;grid-template-columns:180px 1fr 90px;gap:10px;align-items:center;margin:12px 0}
+    .bar-track{height:28px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+    .bar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .bar.orange{background:linear-gradient(90deg,#f59e0b,#fb7185)}.bar.blue{background:linear-gradient(90deg,#60a5fa,#38bdf8)}
+    .note{font-size:13px;color:#64748b;margin:10px 0 0}
+    .heatmap{display:grid;grid-template-columns:160px repeat(6,1fr);gap:4px;min-width:930px}
+    .hm-head,.hm-label,.hm-cell{padding:10px;border-radius:10px;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+    .hm-head{background:#0f172a;color:white;font-weight:900}.hm-label{background:#e2e8f0;color:#0f172a;font-weight:900;justify-content:flex-start}
+    .hm-cell{font-weight:950;color:#06111f}.s0{background:#cbd5e1}.s1{background:#bae6fd}.s2{background:#bbf7d0}.s3{background:#fde68a}
+    .qa-shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+    .ask-box{
+      background:linear-gradient(180deg,#0f172a,#172554);border-radius:24px;padding:24px;color:white;box-shadow:var(--shadow);position:sticky;top:86px;
+    }
+    .ask-box label{display:block;font-weight:900;margin:12px 0 8px}
+    .ask-box input,.ask-box select{
+      width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.20);
+      background:rgba(255,255,255,.10);color:white;font-size:16px;outline:none;
+    }
+    .ask-box select option{color:#0f172a}
+    .ask-box input::placeholder{color:#cbd5e1}
+    .answer{
+      margin-top:14px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.13);
+      min-height:170px;padding:16px;color:#e6f2ff;
+    }
+    .source-tag{display:inline-flex;margin-bottom:8px;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:950;background:#dcfce7;color:#166534}
+    .source-tag.support{background:#e0f2fe;color:#075985}.source-tag.warning{background:#fef3c7;color:#92400e}
+    .qa-card{
+      background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 25px rgba(15,23,42,.055);
+    }
+    .qa-card h4{margin:0 0 8px;color:#0f172a}.qa-card p{margin:0;color:#475569}
+    .qa-card .meta{font-size:11px;font-weight:950;margin-bottom:7px;color:#64748b;text-transform:uppercase;letter-spacing:.7px}
+    details{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 25px rgba(15,23,42,.05)}
+    summary{font-weight:900;color:#0f172a;cursor:pointer} details p{color:#475569;margin-bottom:0}
+    .quiz{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+    .quiz button{margin:5px 5px 0 0}
+    .refs li{margin-bottom:12px;color:#334155}
+    footer{background:#06111f;color:#b7c7da;padding:34px 0;text-align:center}
+    .top{position:fixed;right:18px;bottom:18px;background:#0f172a;color:white;text-decoration:none;border-radius:999px;padding:12px 14px;border:1px solid rgba(255,255,255,.2);box-shadow:var(--shadow)}
+    @media(max-width:1060px){
+      .hero-grid,.grid-2,.grid-3,.grid-4,.qa-shell{grid-template-columns:1fr}
+      .article-grid{grid-template-columns:repeat(2,1fr)}
+      .concept-list{grid-template-columns:1fr 1fr}
+      .ask-box{position:static}
+      .nav-links{display:none}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:640px){
+      .article-grid,.concept-list,.stats{grid-template-columns:1fr}
+      .bar-row{grid-template-columns:1fr}
+      h1{letter-spacing:-1px}
+    }
+
+    /* Correção de contraste do Mini Quiz */
+    .quiz .btn-ghost{
+      background:#e0f2fe !important;
+      color:#0f172a !important;
+      border:1px solid #7dd3fc !important;
+      box-shadow:0 6px 18px rgba(15,23,42,.08);
+      margin:8px 8px 8px 0;
+    }
+    .quiz .btn-ghost:hover{
+      background:#bae6fd !important;
+      color:#020617 !important;
+      transform:translateY(-1px);
+    }
+    .quiz .btn-primary{
+      color:#03111f !important;
+      margin-top:14px;
+    }
+    #quizFeedback{
+      color:#1e3a8a !important;
+      font-weight:700;
+      background:#eff6ff;
+      border:1px solid #bfdbfe;
+      border-radius:12px;
+      padding:10px 12px;
+      display:inline-block;
+      margin-top:12px;
+    }
+    #quizOptions{
+      margin-top:18px;
+    }
+    .quiz h3{
+      color:#020617;
+      font-size:20px;
+      margin-bottom:12px;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand"><div class="brand-mark">AMP</div> Asfalto Modificado</div>
+      <div class="nav-links">
+        <a href="#trabalho">Trabalho</a>
+        <a href="#conceitos">Conceitos</a>
+        <a href="#artigos">Artigos</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#perguntas">Perguntas</a>
+        <a href="#referencias">Referências</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">Site acadêmico interativo • Materiais de Construção I • UENF • 2026</span>
+      <h1>Asfalto Modificado por Polímero para Vias Urbanas</h1>
+      <p class="lead">
+        Conteúdo completo para apresentação: resumo do trabalho, conceitos técnicos de apoio, comparação entre artigos,
+        gráficos interpretativos, glossário e uma aba de perguntas com respostas separadas entre <strong>“respostas do trabalho”</strong>
+        e <strong>“conceitos de apoio”</strong>.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#perguntas">Ir para perguntas respondidas</a>
+        <a class="btn btn-ghost" href="#conceitos">Ver conceitos de apoio</a>
+        <a class="btn btn-ghost" href="#comparativo">Ver comparativo</a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="glass">
+          <h2>Ideia central</h2>
+          <p>
+            O pavimento flexível convencional sofre com tráfego urbano intenso, frenagens, acelerações, calor, umidade,
+            deformação permanente e trincamento por fadiga. A modificação do CAP com polímeros busca aumentar
+            elasticidade, coesão, adesividade, resistência mecânica e vida útil.
+          </p>
+          <div class="stats">
+            <div class="stat"><b>5</b><span>trabalhos comparados</span></div>
+            <div class="stat"><b>2</b><span>fontes de resposta: trabalho e apoio</span></div>
+            <div class="stat"><b>40+</b><span>perguntas prontas</span></div>
+            <div class="stat"><b>3</b><span>eixos: técnica, economia, ambiente</span></div>
+          </div>
+        </div>
+        <div class="glass">
+          <h3>Equipe</h3>
+          <p>Adrielle Cezar Couto de Oliveira</p>
+          <p>Michael Patrick da Silva Casanova</p>
+          <p>Raquel Carvalho da Silva Rego</p>
+          <hr style="border-color:rgba(255,255,255,.12);margin:18px 0">
+          <p><strong>Tema:</strong> Asfalto Modificado por Polímero para Vias Urbanas.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="trabalho" class="section">
+      <div class="wrap">
+        <h2>1. Resumo do trabalho</h2>
+        <p class="sub">
+          O relatório analisou artigos sobre asfaltos modificados por polímeros, com foco em desempenho, durabilidade,
+          sustentabilidade, viabilidade econômica e aplicação em vias urbanas.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Problema</span>
+            <h3>Limitações do CAP convencional</h3>
+            <p>O CAP convencional pode apresentar deformação permanente em altas temperaturas, trincamento por fadiga e maior necessidade de manutenção em vias urbanas.</p>
+          </div>
+          <div class="card">
+            <span class="pill green">Solução estudada</span>
+            <h3>Modificação polimérica</h3>
+            <p>A incorporação de polímeros amplia a faixa de desempenho do ligante, melhorando rigidez, flexibilidade, coesão e adesão aos agregados.</p>
+          </div>
+          <div class="card">
+            <span class="pill amber">Discussão</span>
+            <h3>Desempenho + sustentabilidade</h3>
+            <p>Polímeros reciclados, borracha de pneus e bio-óleos podem reduzir resíduos e consumo de materiais virgens, desde que o desempenho seja adequado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conceitos" class="section">
+      <div class="wrap">
+        <h2>2. Conceitos técnicos de apoio</h2>
+        <p class="sub">
+          Esta parte serve para responder dúvidas gerais que podem surgir na apresentação. Ela complementa o entendimento,
+          mas os resultados do trabalho continuam baseados apenas nos artigos analisados.
+        </p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="base">Base: betume e asfalto</button>
+          <button class="tab-btn" data-tab="quimica">Química e interações</button>
+          <button class="tab-btn" data-tab="polimeros">Polímeros</button>
+          <button class="tab-btn" data-tab="ensaios">Ensaios</button>
+          <button class="tab-btn" data-tab="patologias">Patologias</button>
+          <button class="tab-btn" data-tab="siglas">Siglas e abreviações</button>
+        </div>
+
+        <div class="tab-panel active" id="base">
+          <div class="concept-list">
+            <div class="concept"><h3>Betume</h3><p>Material ligante de origem natural ou petrolífera, composto principalmente por hidrocarbonetos, com comportamento viscoelástico, adesivo e impermeabilizante.</p></div>
+            <div class="concept"><h3>CAP</h3><p>Cimento Asfáltico de Petróleo. É o ligante betuminoso usado em pavimentação para unir agregados minerais e formar misturas asfálticas.</p></div>
+            <div class="concept"><h3>Asfalto</h3><p>No uso comum, pode indicar o ligante ou a mistura asfáltica. Em pavimentação, geralmente é a mistura entre CAP e agregados.</p></div>
+            <div class="concept"><h3>Agregados</h3><p>Materiais minerais, como brita e areia, que formam o esqueleto resistente da mistura asfáltica.</p></div>
+            <div class="concept"><h3>Ligante asfáltico</h3><p>Parte viscosa e adesiva responsável por envolver os agregados, garantir coesão e resistir à ação da água.</p></div>
+            <div class="concept"><h3>Mistura asfáltica</h3><p>Composição de agregados, ligante e, quando necessário, modificadores, projetada para suportar tráfego e clima.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="quimica">
+          <div class="concept-list">
+            <div class="concept"><h3>Composição SARA</h3><p>Modelo que divide o betume em saturados, aromáticos, resinas e asfaltenos. Essa composição influencia compatibilidade, rigidez, envelhecimento e adesividade.</p></div>
+            <div class="concept"><h3>Asfaltenos</h3><p>Frações mais pesadas e polares do betume. Aumentam rigidez e estrutura interna, mas teores elevados podem dificultar compatibilidade com polímeros.</p></div>
+            <div class="concept"><h3>Maltenos</h3><p>Fase mais fluida do betume, formada por saturados, aromáticos e resinas. Contribui para mobilidade, viscosidade e dispersão de polímeros.</p></div>
+            <div class="concept"><h3>Interações físicas</h3><p>Incluem inchamento do polímero, absorção de frações leves, dispersão e formação de rede física dentro do ligante.</p></div>
+            <div class="concept"><h3>Interações químicas</h3><p>Podem envolver ligações covalentes, pontes de enxofre, compatibilização reativa e copolímeros. Nem todo asfalto modificado envolve reação química forte.</p></div>
+            <div class="concept"><h3>Forças intermoleculares</h3><p>Van der Waals, dipolo-dipolo, pontes de hidrogênio e interações entre cadeias carbônicas ajudam a explicar compatibilidade e estabilidade.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="polimeros">
+          <div class="concept-list">
+            <div class="concept"><h3>Elastômeros</h3><p>Polímeros com elevada elasticidade. Exemplo: SBS e borracha. Melhoram recuperação elástica, fadiga e resistência a trincas.</p></div>
+            <div class="concept"><h3>Plastômeros</h3><p>Polímeros que tendem a aumentar rigidez. Exemplo: PEAD, PEBD, PP e EVA. Podem melhorar resistência à deformação permanente.</p></div>
+            <div class="concept"><h3>EVA</h3><p>Copolímero usado para melhorar estabilidade, elasticidade e comportamento térmico. No trabalho, apareceu como material equilibrado em desempenho.</p></div>
+            <div class="concept"><h3>PEAD ou HDPE</h3><p>Polietileno de alta densidade. Aumenta rigidez e resistência em altas temperaturas, mas pode apresentar limitações em fadiga dependendo da dosagem e mistura.</p></div>
+            <div class="concept"><h3>Borracha moída</h3><p>Resíduo de pneus que pode aumentar elasticidade, viscosidade e resistência ao envelhecimento, contribuindo para reaproveitamento de pneus inservíveis.</p></div>
+            <div class="concept"><h3>Bioasfalto</h3><p>Alternativa que usa bio-óleos ou materiais de origem renovável para reduzir dependência de derivados fósseis.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="ensaios">
+          <div class="concept-list">
+            <div class="concept"><h3>Penetração</h3><p>Mede a consistência do ligante. Menor penetração indica maior rigidez.</p><div class="formula">menor penetração → ligante mais rígido</div></div>
+            <div class="concept"><h3>Ponto de amolecimento</h3><p>Indica a temperatura na qual o ligante perde consistência. Valores maiores sugerem melhor resistência ao calor.</p></div>
+            <div class="concept"><h3>Viscosidade</h3><p>Avalia resistência ao escoamento. Importante para mistura, compactação e trabalhabilidade.</p></div>
+            <div class="concept"><h3>MSCR</h3><p>Ensaio de fluência e recuperação sob múltiplas tensões, usado para avaliar resposta elástica e suscetibilidade à deformação permanente.</p></div>
+            <div class="concept"><h3>Fadiga</h3><p>Avalia resistência a trincas causadas por carregamentos repetidos.</p></div>
+            <div class="concept"><h3>Sensibilidade à água</h3><p>Verifica se a presença de umidade prejudica adesão entre ligante e agregado.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="patologias">
+          <div class="concept-list">
+            <div class="concept"><h3>Trilha de roda</h3><p>Afundamento longitudinal causado por deformação permanente sob cargas repetidas e altas temperaturas.</p></div>
+            <div class="concept"><h3>Trinca por fadiga</h3><p>Trincamento gerado por repetição de cargas, comum em pavimentos submetidos a tráfego intenso.</p></div>
+            <div class="concept"><h3>Envelhecimento oxidativo</h3><p>Processo de endurecimento do ligante causado por contato com oxigênio, calor e tempo.</p></div>
+            <div class="concept"><h3>Dano por umidade</h3><p>Perda de adesão entre ligante e agregado causada por infiltração de água.</p></div>
+            <div class="concept"><h3>Trinca térmica</h3><p>Trinca associada a variações de temperatura e contrações do material.</p></div>
+            <div class="concept"><h3>Separação de fases</h3><p>Problema de compatibilidade em que o polímero não permanece bem distribuído no ligante durante armazenamento ou aplicação.</p></div>
+          </div>
+        </div>
+        <div class="tab-panel" id="siglas">
+          <div class="concept-list">
+            <div class="concept"><h3>AMP</h3><p>Asfalto Modificado por Polímero. É o tema central do trabalho: ligante ou mistura asfáltica com adição de polímeros para melhorar desempenho.</p></div>
+            <div class="concept"><h3>CAP</h3><p>Cimento Asfáltico de Petróleo. Ligante betuminoso derivado do petróleo, usado para unir os agregados na mistura asfáltica.</p></div>
+            <div class="concept"><h3>PMB</h3><p>Polymer Modified Binder. Em português, ligante asfáltico modificado por polímero.</p></div>
+            <div class="concept"><h3>CBUQ</h3><p>Concreto Betuminoso Usinado a Quente. Mistura asfáltica produzida em usina com agregados e CAP aquecidos.</p></div>
+            <div class="concept"><h3>PMF</h3><p>Pré-Misturado a Frio. Mistura asfáltica aplicada em temperatura ambiente, geralmente com emulsão asfáltica.</p></div>
+            <div class="concept"><h3>EVA</h3><p>Etileno Acetato de Vinila. Polímero utilizado para melhorar características do ligante, como estabilidade, elasticidade e comportamento térmico.</p></div>
+            <div class="concept"><h3>PEAD / HDPE</h3><p>Polietileno de Alta Densidade / High Density Polyethylene. Plástico que pode aumentar rigidez e resistência a deformações em altas temperaturas.</p></div>
+            <div class="concept"><h3>PEBD / LDPE</h3><p>Polietileno de Baixa Densidade / Low Density Polyethylene. Plástico usado em estudos de modificação asfáltica, geralmente com menor ponto de fusão que o PEAD.</p></div>
+            <div class="concept"><h3>LLDPE</h3><p>Polietileno Linear de Baixa Densidade. Tipo de polietileno estudado em misturas com plásticos reciclados.</p></div>
+            <div class="concept"><h3>PP</h3><p>Polipropileno. Polímero termoplástico que pode ser utilizado em misturas asfálticas, mas depende de boa compatibilidade e temperatura adequada.</p></div>
+            <div class="concept"><h3>PET</h3><p>Polietileno Tereftalato. Plástico comum em garrafas, estudado como resíduo polimérico para aplicações em pavimentação.</p></div>
+            <div class="concept"><h3>SBS</h3><p>Estireno-Butadieno-Estireno. Elastômero muito usado em asfalto modificado por melhorar elasticidade e resistência a deformações.</p></div>
+            <div class="concept"><h3>SBR</h3><p>Estireno-Butadieno-Rubber. Borracha sintética usada como modificador asfáltico.</p></div>
+            <div class="concept"><h3>CR</h3><p>Crumb Rubber. Borracha moída, geralmente proveniente de pneus inservíveis.</p></div>
+            <div class="concept"><h3>CRMB</h3><p>Crumb Rubber Modified Binder. Ligante asfáltico modificado com borracha moída.</p></div>
+            <div class="concept"><h3>RPMB</h3><p>Recycled Plastic Modified Binder. Ligante asfáltico modificado com plástico reciclado.</p></div>
+            <div class="concept"><h3>MSCR</h3><p>Multiple Stress Creep Recovery. Ensaio usado para avaliar fluência e recuperação elástica do ligante sob diferentes tensões.</p></div>
+            <div class="concept"><h3>DSR</h3><p>Dynamic Shear Rheometer. Reômetro de cisalhamento dinâmico, equipamento usado para avaliar propriedades reológicas do ligante.</p></div>
+            <div class="concept"><h3>RTFO</h3><p>Rolling Thin Film Oven. Ensaio que simula envelhecimento de curto prazo do ligante durante mistura e usinagem.</p></div>
+            <div class="concept"><h3>PAV</h3><p>Pressure Aging Vessel. Ensaio que simula envelhecimento de longo prazo do ligante em serviço.</p></div>
+            <div class="concept"><h3>TSR</h3><p>Tensile Strength Ratio. Relação de resistência à tração usada para avaliar dano por umidade em misturas asfálticas.</p></div>
+            <div class="concept"><h3>ITS</h3><p>Indirect Tensile Strength. Resistência à tração indireta, ensaio usado para avaliar comportamento mecânico de misturas.</p></div>
+            <div class="concept"><h3>LCPC</h3><p>Laboratoire Central des Ponts et Chaussées. Simulador/ensaio de deformação permanente citado em estudos de pavimentação.</p></div>
+            <div class="concept"><h3>SARA</h3><p>Saturados, Aromáticos, Resinas e Asfaltenos. Modelo de separação das frações químicas do betume.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="artigos" class="dark-section">
+      <div class="wrap">
+        <h2>3. Artigos analisados no trabalho</h2>
+        <p class="sub">Os cinco estudos têm enfoques diferentes e complementares.</p>
+        <div class="article-grid">
+          <article class="article-card"><div class="mini">Artigo 1 • Revisão</div><h3>Yang et al. (2024)</h3><p><strong>A review of polymer-modified asphalt binder</strong></p><p>Base teórica sobre PMB, mecanismos, propriedades e limitações.</p></article>
+          <article class="article-card"><div class="mini">Artigo 2 • Capítulo/revisão</div><h3>Emmanuel (2019)</h3><p><strong>Polymer-Modified Bio-Asphalt</strong></p><p>Bioasfalto, bio-óleos, emissões e sustentabilidade.</p></article>
+          <article class="article-card"><div class="mini">Artigo 3 • Experimental</div><h3>Miranda (2014)</h3><p><strong>Betumes com polímeros reciclados</strong></p><p>Ensaios com EVA, PEAD e sistemas mistos.</p></article>
+          <article class="article-card"><div class="mini">Artigo 4 • Revisão recente</div><h3>Shahbazi et al. (2025)</h3><p><strong>Rubber and plastic waste-modified asphalt</strong></p><p>Durabilidade ambiental: umidade, UV, oxidação e temperatura.</p></article>
+          <article class="article-card"><div class="mini">Artigo 5 • Contexto brasileiro</div><h3>Rodrigues et al. (2021)</h3><p><strong>Asfalto-borracha no Brasil</strong></p><p>Viabilidade técnica, ambiental e econômica do asfalto-borracha.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparativo" class="section">
+      <div class="wrap">
+        <h2>4. Comparativo entre os artigos</h2>
+        <p class="sub">
+          A leitura crítica mostra que os trabalhos se complementam: teoria, sustentabilidade, experimento, durabilidade ambiental e aplicação nacional.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trabalho</th><th>Maior contribuição</th><th>Ponto forte</th><th>Limitação</th><th>Uso na apresentação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Yang et al. (2024)</td><td>Base teórica</td><td>Explica mecanismos, polímeros e propriedades.</td><td>Não tem ensaio próprio.</td><td>Introdução e fundamentação.</td></tr>
+              <tr><td>Emmanuel (2019)</td><td>Sustentabilidade</td><td>Relaciona bio-óleo, resíduos e emissões.</td><td>Discussão conceitual.</td><td>Justificativa ambiental.</td></tr>
+              <tr><td>Miranda (2014)</td><td>Experimento</td><td>Ensaios com EVA e PEAD reciclados.</td><td>Laboratorial, sem campo.</td><td>Resultados técnicos.</td></tr>
+              <tr><td>Shahbazi et al. (2025)</td><td>Durabilidade ambiental</td><td>Analisa umidade, UV, oxidação e temperatura.</td><td>Necessita padronização e campo.</td><td>Discussão crítica.</td></tr>
+              <tr><td>Rodrigues et al. (2021)</td><td>Aplicação no Brasil</td><td>Custos, pneus e comparação com convencional.</td><td>Depende de estudos de terceiros.</td><td>Viabilidade econômica e ambiental.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:22px">
+          <div class="chart-card">
+            <h3>Matriz qualitativa</h3>
+            <p class="note">Escala: 0 = ausente; 1 = baixo; 2 = médio; 3 = alto.</p>
+            <div style="overflow:auto;margin-top:16px">
+              <div class="heatmap">
+                <div></div><div class="hm-head">Técnica</div><div class="hm-head">Experimental</div><div class="hm-head">Sustentabilidade</div><div class="hm-head">Urbana</div><div class="hm-head">Econômica</div><div class="hm-head">Durabilidade</div>
+                <div class="hm-label">Yang</div><div class="hm-cell s3">3</div><div class="hm-cell s0">0</div><div class="hm-cell s2">2</div><div class="hm-cell s2">2</div><div class="hm-cell s1">1</div><div class="hm-cell s3">3</div>
+                <div class="hm-label">Emmanuel</div><div class="hm-cell s1">1</div><div class="hm-cell s0">0</div><div class="hm-cell s3">3</div><div class="hm-cell s2">2</div><div class="hm-cell s2">2</div><div class="hm-cell s2">2</div>
+                <div class="hm-label">Miranda</div><div class="hm-cell s3">3</div><div class="hm-cell s3">3</div><div class="hm-cell s3">3</div><div class="hm-cell s2">2</div><div class="hm-cell s1">1</div><div class="hm-cell s3">3</div>
+                <div class="hm-label">Shahbazi</div><div class="hm-cell s3">3</div><div class="hm-cell s0">0</div><div class="hm-cell s3">3</div><div class="hm-cell s2">2</div><div class="hm-cell s1">1</div><div class="hm-cell s3">3</div>
+                <div class="hm-label">Rodrigues</div><div class="hm-cell s2">2</div><div class="hm-cell s1">1</div><div class="hm-cell s3">3</div><div class="hm-cell s3">3</div><div class="hm-cell s3">3</div><div class="hm-cell s3">3</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Dados-chave para defender</h3>
+            <div class="bar-row"><b>Custo convencional</b><div class="bar-track"><div class="bar orange" style="width:100%"></div></div><b>19,06 mi</b></div>
+            <div class="bar-row"><b>Custo borracha</b><div class="bar-track"><div class="bar" style="width:73%"></div></div><b>13,90 mi</b></div>
+            <div class="bar-row"><b>Ciclos conv.</b><div class="bar-track"><div class="bar orange" style="width:73%"></div></div><b>90.303</b></div>
+            <div class="bar-row"><b>Ciclos borracha</b><div class="bar-track"><div class="bar" style="width:100%"></div></div><b>123.356</b></div>
+            <p class="note">Leitura: maior custo inicial não significa maior custo total; desempenho e manutenção devem ser analisados no ciclo de vida.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section">
+      <div class="wrap">
+        <h2>5. Conclusões principais</h2>
+        <div class="grid-3">
+          <div class="article-card"><h3>Conclusão técnica</h3><p>Polímeros modificam o comportamento do ligante e podem melhorar rigidez, elasticidade, resistência à deformação e fadiga.</p></div>
+          <div class="article-card"><h3>Conclusão ambiental</h3><p>O reaproveitamento de pneus, plásticos e bio-óleos tem potencial sustentável, mas precisa ser acompanhado por desempenho e durabilidade.</p></div>
+          <div class="article-card"><h3>Conclusão econômica</h3><p>O custo inicial pode ser maior, mas o ciclo de vida pode ser mais vantajoso devido à menor manutenção.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perguntas" class="section">
+      <div class="wrap">
+        <h2>6. Aba de perguntas respondidas</h2>
+        <p class="sub">
+          As respostas estão separadas por origem. <strong>“Resposta do trabalho”</strong> usa somente o conteúdo do relatório/artigos analisados.
+          <strong>“Conceito de apoio”</strong> serve para explicar termos gerais, como betume, ligações químicas, ensaios e patologias.
+        </p>
+
+        <div class="qa-shell">
+          <div class="ask-box">
+            <h3 style="margin-top:0">Pesquisar pergunta</h3>
+            <label for="modeSelect">Tipo de resposta</label>
+            <select id="modeSelect">
+              <option value="all">Todas</option>
+              <option value="work">Somente respostas do trabalho</option>
+              <option value="support">Conceitos de apoio</option>
+            </select>
+            <label for="questionInput">Digite sua pergunta</label>
+            <input id="questionInput" placeholder="Ex.: O que é CAP? / Como o asfalto é desenvolvido?" />
+            <button class="btn btn-primary" onclick="answerQuestion()">Responder</button>
+            <div class="answer" id="answerBox">
+              Digite uma pergunta ou palavra-chave. Exemplos: betume, CAP, CBUQ, EVA, PEAD, MSCR, SARA, como o asfalto é feito, custo, sustentabilidade, ligações químicas, Miranda, Yang, asfalto-borracha.
+            </div>
+          </div>
+
+          <div>
+            <div class="filter-row">
+              <button class="filter-btn active" data-filter="all">Todas</button>
+              <button class="filter-btn" data-filter="work">Do trabalho</button>
+              <button class="filter-btn" data-filter="support">Apoio técnico</button>
+              <button class="filter-btn" data-filter="presentation">Perguntas de apresentação</button>
+            </div>
+            <div id="qaList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>7. Mini quiz para revisar</h2>
+        <p class="sub">Use antes da apresentação para treinar respostas rápidas.</p>
+        <div class="quiz">
+          <h3 id="quizQ">Clique para começar.</h3>
+          <div id="quizOptions"></div>
+          <p id="quizFeedback" class="note"></p>
+          <button class="btn btn-primary" onclick="nextQuiz()">Nova pergunta</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="referencias" class="section">
+      <div class="wrap">
+        <h2>8. Referências</h2>
+        <p class="sub">Referências principais do relatório. Para publicação final, recomenda-se conferir formatação ABNT exigida pela disciplina.</p>
+        <ol class="refs">
+          <li>YANG, Qilin; LIN, Jiao; WANG, Xiaowei; WANG, Dawei; XIE, Ning; SHI, Xianming. <strong>A review of polymer-modified asphalt binder: Modification mechanisms and mechanical properties.</strong> <em>Cleaner Materials</em>, v. 12, artigo 100255, 2024. DOI: 10.1016/j.clema.2024.100255.</li>
+          <li>EMMANUEL, Modupe Abayomi. <strong>Polymer-Modified Bio-Asphalt: A Sustainable Panacea to Greenhouse Gas Emissions.</strong> In: <em>Asphalt and Asphalt Mixtures</em>. London: IntechOpen, 2019. DOI: 10.5772/intechopen.86832.</li>
+          <li>MIRANDA, Ricardo Filipe Martins. <strong>Estudo da modificação de betumes com polímeros reciclados.</strong> 2014. Dissertação de Mestrado em Engenharia Civil — Escola de Engenharia, Universidade do Minho, Guimarães, 2014.</li>
+          <li>SHAHBAZI, Ramin; RAJABIPOUR, Ali; YAGHOUBI, Ehsan; BAZLI, Milad; HERRERA DIAZ, Luis F.; DLUGOGORSKI, Bogdan Z. <strong>Rubber and plastic waste-modified asphalt binders and mixtures: Performance against environmentally induced distresses.</strong> <em>Journal of Traffic and Transportation Engineering (English Edition)</em>, v. 12, n. 4, p. 876-906, 2025. DOI: 10.1016/j.jtte.2024.11.005.</li>
+          <li>RODRIGUES, Barbara Sarabia; PAES, Henrique Viaro; SILVA, Eric Ribeiro da. <strong>Análise do asfalto borracha na pavimentação no Brasil: uma revisão de literatura.</strong> 2021.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Asfalto Modificado por Polímero para Vias Urbanas</strong>
+      <p>Site acadêmico interativo • UENF • Materiais de Construção I • 2026</p>
+    </div>
+  </footer>
+  <a class="top" href="#">↑</a>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        tabBtns.forEach(b=>b.classList.remove('active'));
+        tabPanels.forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const qa = [
+      {type:'work', cat:'trabalho', q:'Qual é o objetivo principal do trabalho?', a:'Analisar a utilização de asfaltos modificados por polímeros em vias urbanas, destacando vantagens técnicas, econômicas e ambientais, além de comparar os artigos selecionados.'},
+      {type:'work', cat:'trabalho', q:'Qual é o problema de pesquisa?', a:'O pavimento asfáltico convencional sofre desgaste devido ao tráfego urbano, variações térmicas e solicitações repetidas, gerando trincas, deformações e custos de manutenção. O trabalho avalia se a modificação por polímeros pode melhorar esse desempenho.'},
+      {type:'work', cat:'trabalho', q:'Quais artigos foram analisados?', a:'Foram analisados Yang et al. (2024), Emmanuel (2019), Miranda (2014), Shahbazi et al. (2025) e Rodrigues et al. (2021).'},
+      {type:'work', cat:'trabalho', q:'Qual artigo é mais forte para resultados técnicos?', a:'Miranda (2014), porque apresenta estudo experimental com ensaios de ligantes e misturas betuminosas modificadas com EVA, PEAD e sistemas mistos.'},
+      {type:'work', cat:'trabalho', q:'Qual artigo é mais teórico?', a:'Yang et al. (2024), por discutir mecanismos de modificação, tipos de polímeros e propriedades mecânicas dos ligantes asfálticos modificados.'},
+      {type:'work', cat:'trabalho', q:'Qual artigo é mais voltado à sustentabilidade?', a:'Emmanuel (2019) se destaca pela discussão de bioasfalto e redução de emissões; Shahbazi et al. (2025) e Rodrigues et al. (2021) também são fortes por tratarem de resíduos plásticos e pneus inservíveis.'},
+      {type:'work', cat:'trabalho', q:'Qual foi o papel de Rodrigues et al. (2021)?', a:'Aproximar o tema do contexto brasileiro, comparando asfalto-borracha e asfalto convencional em desempenho, custo, manutenção e sustentabilidade.'},
+      {type:'work', cat:'trabalho', q:'Qual foi o papel de Shahbazi et al. (2025)?', a:'Complementar a discussão com foco em durabilidade ambiental: umidade, radiação UV, oxidação, envelhecimento e temperaturas extremas.'},
+      {type:'work', cat:'trabalho', q:'Qual foi a principal conclusão do trabalho?', a:'Os asfaltos modificados por polímeros são alternativas tecnicamente promissoras e ambientalmente relevantes para vias urbanas, mas devem ser avaliados por desempenho, durabilidade, custo de ciclo de vida e controle tecnológico.'},
+      {type:'work', cat:'trabalho', q:'O que o trabalho conclui sobre EVA?', a:'O EVA se mostrou promissor no estudo de Miranda, apresentando desempenho geral superior à mistura convencional e comportamento semelhante ou superior ao ligante comercial em alguns aspectos.'},
+      {type:'work', cat:'trabalho', q:'O que o trabalho conclui sobre PEAD?', a:'O PEAD apresentou bom desempenho em temperaturas elevadas e aumento de rigidez, mas seu desempenho em fadiga pode ser menos favorável que o EVA.'},
+      {type:'work', cat:'trabalho', q:'O asfalto-borracha é economicamente viável?', a:'Segundo os dados discutidos no trabalho, ele pode ter custo inicial maior, cerca de 13% a 15%, mas pode gerar economia a longo prazo por reduzir manutenção.'},
+      {type:'work', cat:'trabalho', q:'Qual é a maior limitação geral dos estudos?', a:'A falta de avaliações de campo de longo prazo, além da necessidade de padronização de ensaios e controle da compatibilidade entre polímero e ligante.'},
+      {type:'work', cat:'trabalho', q:'Por que a comparação entre artigos é importante?', a:'Porque os estudos possuem enfoques diferentes e complementares: teoria, sustentabilidade, experimento, durabilidade ambiental e aplicação no Brasil.'},
+      {type:'work', cat:'presentation', q:'Se o professor perguntar qual artigo embasa melhor os resultados, o que responder?', a:'Responder que Miranda (2014) embasa melhor os resultados técnicos por ser experimental, enquanto Yang e Shahbazi fortalecem a discussão teórica e crítica.'},
+      {type:'work', cat:'presentation', q:'Se perguntarem se o asfalto modificado é sempre melhor, o que responder?', a:'Não. Ele pode ser melhor quando o polímero, a dosagem e o método de mistura são adequados. Caso contrário, pode haver instabilidade, custo alto ou desempenho ruim em algumas propriedades.'},
+      {type:'work', cat:'presentation', q:'Se perguntarem por que usar resíduos no asfalto, o que responder?', a:'Porque resíduos como pneus e plásticos podem melhorar certas propriedades do pavimento e reduzir descarte ambiental, desde que o desempenho técnico seja comprovado.'},
+
+      {type:'support', cat:'siglas', q:'O que significa AMP?', a:'AMP significa Asfalto Modificado por Polímero, isto é, um asfalto ou ligante asfáltico que recebeu polímeros para melhorar seu desempenho em relação ao asfalto convencional.'},
+      {type:'support', cat:'siglas', q:'O que significa CAP?', a:'CAP significa Cimento Asfáltico de Petróleo. É o ligante betuminoso derivado do petróleo usado na produção de misturas asfálticas.'},
+      {type:'support', cat:'siglas', q:'O que significa PMB?', a:'PMB significa Polymer Modified Binder, ou ligante asfáltico modificado por polímero.'},
+      {type:'support', cat:'siglas', q:'O que significa CBUQ?', a:'CBUQ significa Concreto Betuminoso Usinado a Quente. É uma mistura asfáltica feita com agregados minerais e CAP aquecidos, muito usada em pavimentação.'},
+      {type:'support', cat:'siglas', q:'O que significa PMF?', a:'PMF significa Pré-Misturado a Frio. É uma mistura asfáltica produzida e aplicada sem necessidade de altas temperaturas, geralmente usando emulsão asfáltica.'},
+      {type:'support', cat:'siglas', q:'O que significa EVA?', a:'EVA significa Etileno Acetato de Vinila, um copolímero que pode ser utilizado na modificação de ligantes asfálticos.'},
+      {type:'support', cat:'siglas', q:'O que significa PEAD?', a:'PEAD significa Polietileno de Alta Densidade. Em inglês, também aparece como HDPE.'},
+      {type:'support', cat:'siglas', q:'O que significa PEBD?', a:'PEBD significa Polietileno de Baixa Densidade. Em inglês, também aparece como LDPE.'},
+      {type:'support', cat:'siglas', q:'O que significa HDPE?', a:'HDPE significa High Density Polyethylene, ou Polietileno de Alta Densidade.'},
+      {type:'support', cat:'siglas', q:'O que significa LDPE?', a:'LDPE significa Low Density Polyethylene, ou Polietileno de Baixa Densidade.'},
+      {type:'support', cat:'siglas', q:'O que significa LLDPE?', a:'LLDPE significa Linear Low Density Polyethylene, ou Polietileno Linear de Baixa Densidade.'},
+      {type:'support', cat:'siglas', q:'O que significa PP?', a:'PP significa Polipropileno, um polímero termoplástico que pode ser estudado como modificador em misturas asfálticas.'},
+      {type:'support', cat:'siglas', q:'O que significa PET?', a:'PET significa Polietileno Tereftalato, plástico comum em garrafas e embalagens, estudado em aplicações com resíduos poliméricos.'},
+      {type:'support', cat:'siglas', q:'O que significa SBS?', a:'SBS significa Estireno-Butadieno-Estireno, um elastômero usado na modificação de asfalto para melhorar elasticidade e resistência.'},
+      {type:'support', cat:'siglas', q:'O que significa SBR?', a:'SBR significa Estireno-Butadieno-Rubber, uma borracha sintética utilizada como modificador.'},
+      {type:'support', cat:'siglas', q:'O que significa CR?', a:'CR significa Crumb Rubber, ou borracha moída, normalmente obtida de pneus inservíveis.'},
+      {type:'support', cat:'siglas', q:'O que significa CRMB?', a:'CRMB significa Crumb Rubber Modified Binder, ou ligante asfáltico modificado com borracha moída.'},
+      {type:'support', cat:'siglas', q:'O que significa RPMB?', a:'RPMB significa Recycled Plastic Modified Binder, ou ligante asfáltico modificado com plástico reciclado.'},
+      {type:'support', cat:'siglas', q:'O que significa MSCR?', a:'MSCR significa Multiple Stress Creep Recovery, ensaio usado para avaliar fluência e recuperação elástica do ligante.'},
+      {type:'support', cat:'siglas', q:'O que significa DSR?', a:'DSR significa Dynamic Shear Rheometer, equipamento usado para avaliar propriedades reológicas do ligante asfáltico.'},
+      {type:'support', cat:'siglas', q:'O que significa RTFO?', a:'RTFO significa Rolling Thin Film Oven, ensaio que simula o envelhecimento de curto prazo do ligante durante usinagem e aplicação.'},
+      {type:'support', cat:'siglas', q:'O que significa PAV?', a:'PAV significa Pressure Aging Vessel, ensaio que simula o envelhecimento de longo prazo do ligante em serviço.'},
+      {type:'support', cat:'siglas', q:'O que significa TSR?', a:'TSR significa Tensile Strength Ratio, relação usada para avaliar sensibilidade à água em misturas asfálticas.'},
+      {type:'support', cat:'siglas', q:'O que significa ITS?', a:'ITS significa Indirect Tensile Strength, ou resistência à tração indireta.'},
+      {type:'support', cat:'siglas', q:'O que significa SARA?', a:'SARA significa Saturados, Aromáticos, Resinas e Asfaltenos. É uma classificação das frações químicas do betume.'},
+
+      {type:'support', cat:'processo', q:'Como o asfalto é desenvolvido?', a:'De forma geral, o asfalto usado em pavimentação é desenvolvido a partir do refino do petróleo, de onde se obtém o CAP. Depois, o CAP é aquecido e misturado a agregados minerais em usina. Quando se deseja melhorar desempenho, podem ser adicionados polímeros, borracha ou outros modificadores antes da aplicação na pista.'},
+      {type:'support', cat:'processo', q:'Como é produzido o CAP?', a:'O CAP é produzido no processo de refino do petróleo. Após a separação das frações mais leves, permanece uma fração pesada, viscosa e rica em hidrocarbonetos, que pode ser processada para uso como cimento asfáltico de petróleo.'},
+      {type:'support', cat:'processo', q:'Como é feita a mistura asfáltica?', a:'A mistura asfáltica é feita pela combinação de agregados minerais com ligante asfáltico. No CBUQ, os agregados e o CAP são aquecidos, misturados em usina, transportados, espalhados e compactados no pavimento.'},
+      {type:'support', cat:'processo', q:'Como o asfalto modificado por polímero é produzido?', a:'O polímero é incorporado ao CAP em condições controladas de temperatura, tempo e agitação. A mistura precisa garantir boa dispersão do polímero e compatibilidade com o ligante para evitar separação de fases.'},
+      {type:'support', cat:'processo', q:'Quais são as etapas de execução de um pavimento asfáltico?', a:'De modo simplificado: preparação da base, imprimação ou pintura de ligação, produção da mistura asfáltica, transporte, lançamento pela vibroacabadora, compactação com rolos e controle de qualidade.'},
+      {type:'support', cat:'processo', q:'O que é usinagem do asfalto?', a:'Usinagem é a etapa de produção da mistura asfáltica em usina, onde agregados e ligante são dosados, aquecidos e misturados.'},
+      {type:'support', cat:'processo', q:'O que é compactação do asfalto?', a:'Compactação é a etapa em que rolos compactadores reduzem vazios da mistura aplicada na pista, aumentando densidade, resistência e durabilidade.'},
+      {type:'support', cat:'processo', q:'O que é imprimação?', a:'Imprimação é a aplicação de material asfáltico sobre a base granular para promover ligação, impermeabilização superficial e preparação para a camada asfáltica.'},
+      {type:'support', cat:'processo', q:'O que é pintura de ligação?', a:'Pintura de ligação é a aplicação de ligante asfáltico, geralmente emulsão, entre camadas para garantir aderência entre elas.'},
+      {type:'support', cat:'processo', q:'Por que o asfalto precisa ser aquecido?', a:'O aquecimento reduz a viscosidade do CAP, facilitando o envolvimento dos agregados, a mistura, o transporte e a compactação.'},
+      {type:'support', cat:'processo', q:'Por que controlar a temperatura do asfalto modificado?', a:'Porque temperaturas inadequadas podem prejudicar a dispersão do polímero, causar degradação, aumentar emissões ou dificultar a compactação.'},
+      {type:'support', cat:'processo', q:'O que é asfalto quente, morno e frio?', a:'Asfalto quente é produzido e aplicado em temperaturas mais elevadas. As misturas mornas reduzem a temperatura de usinagem e compactação. As misturas frias usam emulsões e podem ser aplicadas em temperatura ambiente.'},
+
+      {type:'support', cat:'estrutura', q:'Quais são as camadas de um pavimento flexível?', a:'Um pavimento flexível pode ter revestimento asfáltico, base, sub-base e subleito. O revestimento recebe diretamente o tráfego; base e sub-base distribuem cargas; o subleito é o solo de apoio.'},
+      {type:'support', cat:'estrutura', q:'Qual a função do revestimento asfáltico?', a:'O revestimento asfáltico oferece conforto, segurança, impermeabilização parcial e resistência inicial ao tráfego, além de proteger as camadas inferiores.'},
+      {type:'support', cat:'estrutura', q:'Qual a função da base no pavimento?', a:'A base distribui as cargas do tráfego para as camadas inferiores e contribui para a capacidade estrutural do pavimento.'},
+      {type:'support', cat:'estrutura', q:'Qual a diferença entre pavimento flexível e rígido?', a:'O pavimento flexível usa revestimento asfáltico e distribui cargas de forma gradual pelas camadas. O rígido usa placas de concreto de cimento Portland e tem comportamento estrutural mais rígido.'},
+
+      {type:'support', cat:'conceito', q:'Por que o asfalto é preto?', a:'A cor preta vem da composição do betume, rico em hidrocarbonetos pesados e frações aromáticas, que absorvem muita luz.'},
+      {type:'support', cat:'conceito', q:'O asfalto é impermeável?', a:'O ligante asfáltico é impermeável à água, mas a mistura asfáltica pode permitir infiltração se houver vazios, falhas de compactação ou trincas.'},
+      {type:'support', cat:'conceito', q:'O que é adesividade no asfalto?', a:'Adesividade é a capacidade do ligante de aderir aos agregados. Boa adesividade reduz descolamento e dano por umidade.'},
+      {type:'support', cat:'conceito', q:'O que é coesão no ligante?', a:'Coesão é a resistência interna do ligante ou da mistura, ou seja, a capacidade de manter suas partículas unidas sob carregamento.'},
+      {type:'support', cat:'conceito', q:'O que é comportamento viscoelástico?', a:'É o comportamento de um material que apresenta tanto características viscosas, de escoamento, quanto elásticas, de recuperação após deformação.'},
+      {type:'support', cat:'conceito', q:'Por que o asfalto amolece no calor?', a:'Porque o CAP é termossensível: em temperaturas elevadas, sua viscosidade diminui e ele se torna mais fluido.'},
+      {type:'support', cat:'conceito', q:'Por que o asfalto trinca no frio?', a:'Em baixas temperaturas o ligante fica mais rígido e menos flexível, aumentando a chance de trincamento por contração térmica ou carregamento.'},
+
+      {type:'support', cat:'quimica', q:'Que tipo de material químico é o betume?', a:'O betume é uma mistura complexa de hidrocarbonetos e compostos com enxofre, oxigênio, nitrogênio e metais em pequenas quantidades. Ele não é uma substância pura.'},
+      {type:'support', cat:'quimica', q:'O que são hidrocarbonetos?', a:'Hidrocarbonetos são compostos formados principalmente por carbono e hidrogênio. Eles constituem grande parte do petróleo, do betume e do CAP.'},
+      {type:'support', cat:'quimica', q:'O que é oxidação do ligante?', a:'Oxidação é a reação do ligante com oxigênio ao longo do tempo, causando endurecimento, aumento de rigidez e maior tendência ao trincamento.'},
+      {type:'support', cat:'quimica', q:'O que é inchamento do polímero no betume?', a:'É quando o polímero absorve frações leves do ligante, aumentando de volume e alterando a estrutura interna do asfalto modificado.'},
+      {type:'support', cat:'quimica', q:'O que é compatibilidade polímero-betume?', a:'É a capacidade do polímero de se dispersar e permanecer estável dentro do ligante asfáltico, sem separação de fases.'},
+      {type:'support', cat:'quimica', q:'Por que pode ocorrer separação de fases?', a:'Ela ocorre quando o polímero e o betume não têm boa afinidade ou quando há diferença de densidade, polaridade, viscosidade ou temperatura inadequada de armazenamento.'},
+      {type:'support', cat:'quimica', q:'O que o enxofre pode fazer no asfalto modificado?', a:'O enxofre pode atuar na formação de ligações entre cadeias poliméricas e componentes do ligante, melhorando estabilidade em alguns sistemas, especialmente com borracha ou elastômeros.'},
+
+      {type:'support', cat:'sustentabilidade', q:'Como o asfalto pode ser reciclado?', a:'O asfalto pode ser reciclado por fresagem do pavimento antigo e reaproveitamento do material em novas misturas, com ou sem adição de ligante novo, rejuvenecedores ou agregados.'},
+      {type:'support', cat:'sustentabilidade', q:'O que é RAP?', a:'RAP significa Reclaimed Asphalt Pavement, ou material asfáltico fresado/reaproveitado de pavimentos antigos.'},
+      {type:'support', cat:'sustentabilidade', q:'Como pneus ajudam na pavimentação?', a:'Pneus podem ser triturados para gerar borracha moída, que pode modificar o ligante ou entrar na mistura, melhorando algumas propriedades e reduzindo descarte irregular.'},
+      {type:'support', cat:'sustentabilidade', q:'Quais impactos negativos podem existir no asfalto-borracha?', a:'Pode haver maior temperatura de produção, emissão de fumaça, odor e necessidade de controle tecnológico. Por isso, o benefício ambiental deve considerar o processo completo.'},
+      {type:'support', cat:'sustentabilidade', q:'Qual a vantagem ambiental do plástico reciclado no asfalto?', a:'A principal vantagem é dar destino útil a resíduos plásticos, reduzir descarte em aterros e diminuir uso de polímeros virgens, desde que o desempenho seja adequado.'},
+      {type:'support', cat:'sustentabilidade', q:'O que são bio-óleos no asfalto?', a:'Bio-óleos são óleos obtidos de biomassa que podem substituir parcialmente o betume ou atuar como modificadores/rejuvenecedores, reduzindo dependência de derivados fósseis.'},
+
+      {type:'support', cat:'ensaio', q:'Por que o ensaio de penetração é importante?', a:'Ele permite comparar a consistência dos ligantes. No trabalho, a redução da penetração nos ligantes modificados indica aumento de rigidez.'},
+      {type:'support', cat:'ensaio', q:'O que o ponto de amolecimento mostra?', a:'Mostra a temperatura em que o ligante começa a amolecer. Ponto de amolecimento maior costuma indicar melhor resistência a altas temperaturas.'},
+      {type:'support', cat:'ensaio', q:'Por que ensaiar sensibilidade à água?', a:'Porque a água pode prejudicar a ligação entre ligante e agregado, provocando desagregação e perda de resistência.'},
+      {type:'support', cat:'ensaio', q:'O que é módulo de rigidez?', a:'É uma medida da resistência da mistura à deformação sob carga. Módulo maior indica material mais rígido.'},
+      {type:'support', cat:'ensaio', q:'O que é deformação permanente?', a:'É uma deformação que não se recupera após a retirada da carga, associada a trilhas de roda.'},
+      {type:'support', cat:'ensaio', q:'O que é recuperação elástica?', a:'É a capacidade do ligante ou mistura de recuperar parte da deformação após a retirada da carga.'},
+
+      {type:'support', cat:'apresentação', q:'Como explicar o tema em uma frase?', a:'O tema estuda como polímeros, inclusive reciclados, podem melhorar o desempenho e a sustentabilidade do asfalto usado em vias urbanas.'},
+      {type:'support', cat:'apresentação', q:'Qual pergunta difícil pode aparecer na apresentação?', a:'Uma pergunta possível é: se o asfalto modificado é mais caro, por que usar? A resposta é que a análise deve considerar o ciclo de vida, pois a menor manutenção pode compensar o maior custo inicial.'},
+      {type:'support', cat:'apresentação', q:'Como justificar o uso de artigos de revisão?', a:'Artigos de revisão permitem reunir muitos resultados e identificar consensos, lacunas e tendências. Porém, devem ser combinados com estudos experimentais, como Miranda (2014), para fortalecer os resultados.'},
+      {type:'support', cat:'apresentação', q:'Qual a diferença entre resultado e discussão?', a:'Resultado apresenta o que os estudos encontraram. Discussão interpreta esses achados, compara os artigos, aponta convergências, divergências, limitações e aplicações.'},
+      {type:'support', cat:'apresentação', q:'O que falar se perguntarem sobre lacunas futuras?', a:'Dizer que ainda são necessários estudos de campo, avaliação de longo prazo, padronização de ensaios, análise de ciclo de vida e definição de dosagens ótimas.'},
+
+      {type:'support', cat:'conceito', q:'O que é betume?', a:'Betume é um material ligante escuro, viscoelástico e adesivo, composto principalmente por hidrocarbonetos. Na pavimentação, atua como material que envolve e une os agregados.'},
+      {type:'support', cat:'conceito', q:'Qual a diferença entre betume, CAP e asfalto?', a:'Betume é o material ligante de base. CAP é o Cimento Asfáltico de Petróleo usado em pavimentação. Asfalto, no uso comum, pode significar o ligante ou a mistura asfáltica aplicada no pavimento.'},
+      {type:'support', cat:'conceito', q:'O que é ligante asfáltico?', a:'É o componente viscoso e adesivo da mistura asfáltica, responsável por unir os agregados, dar coesão e contribuir para impermeabilidade e resistência.'},
+      {type:'support', cat:'conceito', q:'O que são agregados?', a:'São materiais minerais, como brita, pó de pedra e areia, que formam a estrutura resistente da mistura asfáltica.'},
+      {type:'support', cat:'conceito', q:'O que é CAP 50/70?', a:'É uma classificação de CAP baseada no ensaio de penetração. O intervalo 50/70 indica a consistência do ligante em décimos de milímetro nas condições de ensaio.'},
+      {type:'support', cat:'quimica', q:'Quais ligações químicas existem no asfalto modificado?', a:'Na maioria dos casos predominam interações físicas e intermoleculares, como forças de Van der Waals, dipolo-dipolo, pontes de hidrogênio e entrelaçamento de cadeias. Em alguns sistemas com compatibilizantes ou enxofre podem ocorrer ligações covalentes e pontes de enxofre.'},
+      {type:'support', cat:'quimica', q:'O polímero reage quimicamente com o betume?', a:'Nem sempre. Muitas modificações ocorrem por dispersão, inchamento e interação física. Reações químicas mais fortes podem ocorrer com agentes compatibilizantes, vulcanização ou copolímeros funcionais.'},
+      {type:'support', cat:'quimica', q:'O que é composição SARA?', a:'É a divisão do betume em saturados, aromáticos, resinas e asfaltenos. Essa composição ajuda a entender rigidez, compatibilidade, envelhecimento e comportamento reológico.'},
+      {type:'support', cat:'quimica', q:'O que são asfaltenos?', a:'São frações pesadas e mais polares do betume. Contribuem para rigidez e estrutura interna, mas em excesso podem dificultar compatibilidade com alguns polímeros.'},
+      {type:'support', cat:'quimica', q:'O que são maltenos?', a:'São a fase mais fluida do betume, formada por saturados, aromáticos e resinas. Eles ajudam na mobilidade e no inchamento de polímeros.'},
+      {type:'support', cat:'polimero', q:'O que são elastômeros?', a:'São polímeros com alta elasticidade. Em asfalto, tendem a melhorar recuperação elástica, resistência à fadiga e resistência a trincas.'},
+      {type:'support', cat:'polimero', q:'O que são plastômeros?', a:'São polímeros que geralmente aumentam rigidez e resistência à deformação permanente, especialmente em altas temperaturas.'},
+      {type:'support', cat:'polimero', q:'O que é SBS?', a:'SBS é um elastômero muito usado na modificação asfáltica. Ele melhora elasticidade, resistência à deformação e desempenho em diferentes temperaturas.'},
+      {type:'support', cat:'polimero', q:'O que é EVA?', a:'EVA é um copolímero de etileno e acetato de vinila. Em ligantes asfálticos, pode melhorar estabilidade, flexibilidade e comportamento térmico.'},
+      {type:'support', cat:'polimero', q:'O que é PEAD?', a:'PEAD é polietileno de alta densidade. Em asfalto, tende a aumentar rigidez e resistência a altas temperaturas, mas precisa de boa dispersão.'},
+      {type:'support', cat:'polimero', q:'O que é borracha moída de pneus?', a:'É o material obtido pela trituração de pneus inservíveis. Pode ser usado para modificar ligantes, aumentando elasticidade, viscosidade e durabilidade.'},
+      {type:'support', cat:'processo', q:'Qual a diferença entre processo úmido e seco no asfalto-borracha?', a:'No processo úmido, a borracha é misturada ao ligante antes da mistura com agregados. No processo seco, a borracha entra como parte do agregado na mistura asfáltica.'},
+      {type:'support', cat:'processo', q:'O que é separação de fases?', a:'É quando o polímero não permanece bem distribuído no ligante, podendo se separar durante armazenamento ou aplicação. Isso reduz estabilidade e previsibilidade do desempenho.'},
+      {type:'support', cat:'ensaio', q:'O que é ensaio de penetração?', a:'É um ensaio que mede a consistência do ligante. Menor valor de penetração indica ligante mais rígido.'},
+      {type:'support', cat:'ensaio', q:'O que é ponto de amolecimento?', a:'É a temperatura em que o ligante começa a perder consistência. Quanto maior o ponto de amolecimento, maior tende a ser a resistência ao calor.'},
+      {type:'support', cat:'ensaio', q:'O que é viscosidade?', a:'É a resistência do ligante ao escoamento. Influencia mistura, compactação, trabalhabilidade e desempenho.'},
+      {type:'support', cat:'ensaio', q:'O que é MSCR?', a:'É o ensaio Multiple Stress Creep Recovery, usado para avaliar deformação e recuperação elástica do ligante sob diferentes níveis de tensão.'},
+      {type:'support', cat:'ensaio', q:'O que é fadiga no pavimento?', a:'É o dano causado por carregamentos repetidos ao longo do tempo, gerando trincas progressivas.'},
+      {type:'support', cat:'patologia', q:'O que é trilha de roda?', a:'É uma deformação permanente longitudinal no pavimento, geralmente causada por tráfego pesado, altas temperaturas e baixa resistência da mistura.'},
+      {type:'support', cat:'patologia', q:'O que é dano por umidade?', a:'É a perda de adesão ou coesão causada pela presença de água, prejudicando a ligação entre ligante e agregado.'},
+      {type:'support', cat:'patologia', q:'O que é envelhecimento oxidativo?', a:'É o endurecimento do ligante por ação do oxigênio, calor e tempo, o que pode aumentar fragilidade e trincamento.'},
+      {type:'support', cat:'sustentabilidade', q:'Usar resíduo no asfalto sempre é sustentável?', a:'Não automaticamente. É preciso considerar desempenho, durabilidade, emissões na produção, transporte, manutenção e destino final. Sustentabilidade depende do ciclo de vida completo.'},
+      {type:'support', cat:'sustentabilidade', q:'O que é análise de ciclo de vida?', a:'É uma avaliação dos impactos ambientais de um material desde obtenção da matéria-prima, produção e aplicação até manutenção e fim da vida útil.'}
+    ];
+
+    function tagLabel(type){
+      return type==='work' ? 'Resposta do trabalho' : 'Conceito de apoio';
+    }
+    function tagClass(type){
+      return type==='work' ? 'source-tag' : 'source-tag support';
+    }
+
+    function renderQa(filter='all'){
+      const list = document.getElementById('qaList');
+      let items = qa.filter(x => filter==='all' || x.type===filter || x.cat===filter);
+      list.innerHTML = items.map(x => `
+        <div class="qa-card">
+          <div class="meta">${tagLabel(x.type)} • ${x.cat}</div>
+          <h4>${x.q}</h4>
+          <p>${x.a}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        renderQa(btn.dataset.filter);
+      });
+    });
+
+    function normalizeText(t){
+      return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    }
+
+    function answerQuestion(){
+      const q = normalizeText(document.getElementById('questionInput').value || '');
+      const mode = document.getElementById('modeSelect').value;
+      const box = document.getElementById('answerBox');
+      if(!q.trim()){
+        box.innerHTML = 'Digite uma pergunta para receber uma resposta.';
+        return;
+      }
+      let pool = qa.filter(x => mode==='all' || x.type===mode);
+      let scored = pool.map(x => {
+        const combined = normalizeText(x.q + ' ' + x.a + ' ' + x.cat);
+        let score = 0;
+        q.split(/\s+/).forEach(w => { if(w.length > 2 && combined.includes(w)) score += 1; });
+        return {...x, score};
+      }).sort((a,b)=>b.score-a.score);
+      const best = scored[0];
+      if(best && best.score > 0){
+        box.innerHTML = `<span class="${tagClass(best.type)}">${tagLabel(best.type)}</span><strong>${best.q}</strong><br><br>${best.a}`;
+      }else{
+        box.innerHTML = '<span class="source-tag warning">Não encontrado</span>Não encontrei uma resposta direta. Tente palavras-chave como: betume, CAP, EVA, PEAD, custo, borracha, sustentabilidade, ligações químicas, Miranda, Yang, ensaio, fadiga ou umidade.';
+      }
+    }
+    document.getElementById('questionInput').addEventListener('keydown', e=>{ if(e.key==='Enter') answerQuestion(); });
+    renderQa();
+
+    const quizData = [
+      {q:'Qual estudo é mais forte para resultados experimentais?', opts:['Yang et al.','Miranda','Emmanuel'], correct:1, explain:'Miranda (2014) fez ensaios laboratoriais com EVA, PEAD e sistemas mistos.'},
+      {q:'Menor penetração indica ligante mais...', opts:['Rígido','Fluido','Poroso'], correct:0, explain:'No ensaio de penetração, menor valor indica maior rigidez.'},
+      {q:'Qual material vem de pneus inservíveis?', opts:['EVA','Borracha moída','Bio-óleo'], correct:1, explain:'A borracha moída é obtida de pneus inservíveis triturados.'},
+      {q:'O asfalto-borracha é sempre mais barato no início?', opts:['Sim','Não','Depende apenas do clima'], correct:1, explain:'Ele pode ter maior custo inicial, mas menor custo de manutenção no ciclo de vida.'},
+      {q:'SARA significa...', opts:['Saturados, aromáticos, resinas e asfaltenos','Silício, areia, resina e água','Sistema asfáltico reativo'], correct:0, explain:'SARA é um modelo de frações químicas do betume.'}
+    ];
+    let currentQuiz = null;
+    function nextQuiz(){
+      currentQuiz = quizData[Math.floor(Math.random()*quizData.length)];
+      document.getElementById('quizQ').textContent = currentQuiz.q;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizOptions').innerHTML = currentQuiz.opts.map((o,i)=>`<button class="btn btn-ghost" onclick="checkQuiz(${i})">${o}</button>`).join('');
+    }
+    function checkQuiz(i){
+      const fb = document.getElementById('quizFeedback');
+      if(i===currentQuiz.correct){
+        fb.textContent = 'Correto. ' + currentQuiz.explain;
+      }else{
+        fb.textContent = 'Resposta incorreta. ' + currentQuiz.explain;
+      }
+    }
+  </script>
+</body>
+</html>
